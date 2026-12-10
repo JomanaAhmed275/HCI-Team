@@ -1,55 +1,79 @@
 
-const USERS_API = "https://6b1968ff024dcaf4a4c23e9c.mockapi.io/api/v1/users";
+import axios from "axios";
 
-const COURSES_API = "https://6b19593c024dcaf4a4c22b33.mockapi.io/api/v1/courses";
+const USERS_API =
+  "https://6b1968ff024dcaf4a4c23e9c.mockapi.io/api/v1/users";
 
-const TASKS_API = "https://6b19593c024dcaf4a4c22b33.mockapi.io/api/v1/tasks";
+const COURSES_API =
+  "https://6b19593c024dcaf4a4c22b33.mockapi.io/api/v1/courses";
 
+const TASKS_API =
+  "https://6b19593c024dcaf4a4c22b33.mockapi.io/api/v1/tasks";
+
+// GET
 export const getUsers = async () => {
-  const response = await fetch(USERS_API);
-  if (!response.ok) throw new Error("Failed to fetch users");
-  return response.json();
+  const response = await axios.get(USERS_API);
+  return response.data;
+};
+
+export const addUser = async (userData) => {
+  const response = await axios.post(USERS_API, userData);
+  return response.data;
 };
 
 export const getCourses = async () => {
-  const response = await fetch(COURSES_API);
-  if (!response.ok) throw new Error("Failed to fetch courses");
-  return response.json();
+  const response = await axios.get(COURSES_API);
+  return response.data;
 };
 
 export const getTasks = async () => {
-  const response = await fetch(TASKS_API);
-  if (!response.ok) throw new Error("Failed to fetch tasks");
-  return response.json();
+  const response = await axios.get(TASKS_API);
+  return response.data;
 };
 
+// POST
 export const addCourse = async (courseData) => {
-  const response = await fetch(COURSES_API, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(courseData)
-  });
-  if (!response.ok) throw new Error("Failed to add course");
-  return response.json();
+  const response = await axios.post(COURSES_API, courseData);
+  return response.data;
 };
 
 export const addTask = async (taskData) => {
-  const response = await fetch(TASKS_API, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(taskData)
-  });
-  if (!response.ok) throw new Error("Failed to add task");
-  return response.json();
+  const response = await axios.post(TASKS_API, taskData);
+  return response.data;
+};
+
+// PUT / PATCH
+export const updateUser = async (userId, updatedData) => {
+  const response = await axios.patch(
+    `${USERS_API}/${userId}`,
+    updatedData
+  );
+  return response.data;
+};
+
+export const updateCourse = async (courseId, updatedData) => {
+  const response = await axios.patch(
+    `${COURSES_API}/${courseId}`,
+    updatedData
+  );
+  return response.data;
 };
 
 export const updateTask = async (taskId, updatedData) => {
-  const response = await fetch(`${TASKS_API}/${taskId}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(updatedData)
-  });
+  const response = await axios.patch(
+    `${TASKS_API}/${taskId}`,
+    updatedData
+  );
+  return response.data;
+};
 
-  if (!response.ok) throw new Error("Failed to update task");
-  return response.json();
+// DELETE
+export const deleteCourse = async (courseId) => {
+  const response = await axios.delete(`${COURSES_API}/${courseId}`);
+  return response.data;
+};
+
+export const deleteTask = async (taskId) => {
+  const response = await axios.delete(`${TASKS_API}/${taskId}`);
+  return response.data;
 };

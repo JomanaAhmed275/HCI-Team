@@ -42,3 +42,14 @@ export const addTask = async (taskData) => {
   if (!response.ok) throw new Error("Failed to add task");
   return response.json();
 };
+
+export const updateTask = async (taskId, updatedData) => {
+  const response = await fetch(`${TASKS_API}/${taskId}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(updatedData)
+  });
+
+  if (!response.ok) throw new Error("Failed to update task");
+  return response.json();
+};

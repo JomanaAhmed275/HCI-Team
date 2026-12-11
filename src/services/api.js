@@ -35,10 +35,7 @@ export const addUser = async (userData) => {
 };
 
 // Update user (Profile)
-export const updateUser = async (userId, updatedData) => {
-  const response = await api.patch(`${USERS_API}/${userId}`, updatedData);
-  return response.data;
-};
+export const updateUser = async (userId, updatedData) => (await api.put(`${USERS_API}/${userId}`, updatedData)).data;
 
 // Delete user
 export const deleteUser = async (userId) => {

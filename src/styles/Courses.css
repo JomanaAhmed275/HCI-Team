@@ -45,3 +45,73 @@
   .course-card-heading h3 { font-size: 14px; }
   .course-card-footer { align-items: flex-start; }
 }
+
+/* Dark Mode */
+[data-theme="dark"] .filter-chip {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+[data-theme="dark"] .filter-chip:hover,
+[data-theme="dark"] .filter-chip.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .sort-control select,
+[data-theme="dark"] .courses-search-row input {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+[data-theme="dark"] .course-card,
+[data-theme="dark"] .empty-state {
+  background: var(--surface);
+  color: var(--text);
+}
+
+[data-theme="dark"] .course-description {
+  color: #b4c3ca;
+}
+
+[data-theme="dark"] .course-progress-area small,
+[data-theme="dark"] .task-count {
+  color: #b4c3ca;
+}
+
+[data-theme="dark"] .progress-track {
+  background: #40535c;
+}
+
+[data-theme="dark"] .details-button {
+  background: var(--mint);
+  color: var(--primary);
+}
+
+[data-theme="dark"] .symbol-1 {
+  background: #51472e;
+  color: #f0cf78;
+}
+
+[data-theme="dark"] .symbol-2 {
+  background: #523442;
+  color: #f2a2bc;
+}
+
+[data-theme="dark"] .symbol-3 {
+  background: #29483d;
+  color: #8bd2b2;
+}
+
+[data-theme="dark"] .symbol-4 {
+  background: #373a5b;
+  color: #b5b7ed;
+}
+
+[data-theme="dark"] .symbol-5 {
+  background: #523e32;
+  color: #e9b18d;
+}

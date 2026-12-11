@@ -34,6 +34,7 @@ function Settings() {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("campus-flow-theme", theme);
   }, [theme]);
+  
 
   useEffect(() => {
     localStorage.setItem("taskReminders", taskReminders);
@@ -48,8 +49,8 @@ function Settings() {
 
       <div className="settings-header">
         <div>
-          <h1>Settings</h1>
-          <p>Manage your preferences and customize your experience.</p>
+          {/* <h1>Settings</h1> */}
+          <p style={{marginBottom:"20px"}}>Manage your preferences and customize your experience.</p>
         </div>
       </div>
 

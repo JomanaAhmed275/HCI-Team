@@ -1,8 +1,8 @@
 .profile-page {
   min-height: 100vh;
   padding: 32px;
-  background: #f4f7f8;
-  color: #172b45;
+  background: var(--background);
+  color: var(--text);
   transition: background 0.3s, color 0.3s;
 }
 
@@ -76,7 +76,7 @@
   border-radius: 15px;
   margin-bottom: 22px;
   overflow: hidden;
-  box-shadow: 0 3px 8px rgba(164, 219, 225, 0.354);
+  /* box-shadow: 0 3px 8px rgba(164, 219, 225, 0.354); */
   animation: cardAnimation 2s alternate;
 }
 
@@ -685,4 +685,118 @@ background: white;
   .course-image-wrapper {
     height: 180px;
   }
+}
+
+/* Improved Dark Mode */
+
+.profile-card,
+.profile-course-card,
+.empty-courses {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.profile-field label,
+.course-card-content h3,
+.empty-courses h3 {
+  color: var(--text);
+}
+
+.profile-subtitle,
+.section-heading p,
+.theme-setting p,
+.profile-overview-info span,
+.courses-heading > div:first-child > p:last-child,
+.course-description {
+  color: var(--secondary-text);
+}
+
+.profile-field input,
+.profile-field textarea,
+.theme-setting select {
+  background: var(--surface-secondary);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.profile-field input:disabled,
+.profile-field textarea:disabled {
+  background: var(--surface-secondary);
+  color: var(--secondary-text);
+}
+
+.profile-member {
+  background: var(--mint);
+  color: var(--text);
+}
+
+.section-icon,
+.courses-count {
+  background: var(--mint);
+  color: var(--primary);
+}
+
+.profile-form-actions {
+  border-color: var(--border);
+}
+
+.cancel-btn {
+  background: var(--mint);
+  color: var(--text);
+}
+
+.profile-message {
+  background: var(--surface);
+  color: var(--secondary-text);
+}
+
+.profile-page.dark .profile-alert.error,
+.profile-page.dark .profile-error {
+  background: #492f35;
+  color: #ffb4bd;
+}
+
+.profile-page.dark .profile-alert.success {
+  background: #29483d;
+  color: #a4e5c2;
+}
+
+.profile-page.dark .profile-eyebrow,
+.profile-page.dark .profile-overview-info p {
+  color: var(--secondary);
+}
+
+.profile-page.dark .course-instructor {
+  color: var(--secondary-text);
+}
+
+.profile-page.dark .section-icon {
+  background: var(--mint);
+  color: var(--primary);
+}
+
+.profile-page.dark .cancel-btn:hover {
+  background: #506772;
+}
+
+.profile-page:has(.profile-message) {
+  min-height: 65vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.profile-message {
+  width: 100%;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--secondary-text);
+  border-radius: 16px;
+  margin-top: 0;
 }

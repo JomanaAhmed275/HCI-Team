@@ -43,9 +43,7 @@ function Profile() {
 
     const [courses, setCourses] = useState([]);
     const [isEditing, setIsEditing] = useState(false);
-    const [theme, setTheme] = useState(
-        localStorage.getItem("campus-flow-theme") || "light"
-    );
+    
 
     const [loading, setLoading] = useState(true);
     const [coursesLoading, setCoursesLoading] = useState(true);
@@ -108,10 +106,7 @@ function Profile() {
         loadCourses();
     }, []);
 
-    useEffect(() => {
-        document.documentElement.dataset.theme = theme;
-        localStorage.setItem("campus-flow-theme", theme);
-    }, [theme]);
+ 
 
     const handleChange = (event) => {
         const { name, value } = event.target;
@@ -233,7 +228,7 @@ function Profile() {
     }
 
     return (
-        <main className={`profile-page ${theme}`}>
+        <main className={`profile-page`}>
             <div className="profile-container">
                 <div className="profile-heading">
                     <div>
@@ -470,30 +465,7 @@ function Profile() {
                     )}
                 </section>
 
-                <section className="profile-card preferences-card">
-                    <div className="section-heading">
-                        <div>
-                            <h2>Preferences</h2>
-                            <p>Customize your Campus Flow experience.</p>
-                        </div>
-                        <span className="section-icon">⚙</span>
-                    </div>
-
-                    <div className="theme-setting">
-                        <div>
-                            <h3>Appearance</h3>
-                            <p>Choose how Campus Flow looks on your device.</p>
-                        </div>
-
-                        <select
-                            value={theme}
-                            onChange={(event) => setTheme(event.target.value)}
-                        >
-                            <option value="light">Light Mode</option>
-                            <option value="dark">Dark Mode</option>
-                        </select>
-                    </div>
-                </section>
+            
             </div>
         </main>
     );

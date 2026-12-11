@@ -75,3 +75,54 @@
   .learning-banner h2 { font-size: 20px; }
   .banner-art { font-size: 43px; }
 }
+
+/* Dark Mode */
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .panel {
+  background: var(--surface);
+  color: var(--text);
+}
+
+[data-theme="dark"] .stat-info small {
+  color: #72c6a5;
+}
+
+[data-theme="dark"] .donut {
+  background: conic-gradient(var(--primary) var(--progress), #40535c 0);
+}
+
+[data-theme="dark"] .donut::before {
+  background: var(--surface);
+}
+
+[data-theme="dark"] .dashboard-course-row,
+[data-theme="dark"] .deadline-row {
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .status-circle {
+  border-color: #8499a2;
+}
+
+[data-theme="dark"] .priority-high {
+  background: #523442;
+  color: #f2a2bc;
+}
+
+[data-theme="dark"] .priority-medium {
+  background: #51432d;
+  color: #f0c779;
+}
+
+[data-theme="dark"] .priority-low {
+  background: #29483d;
+  color: #8bd2b2;
+}
+
+[data-theme="dark"] .learning-banner {
+  background: linear-gradient(110deg, #263f45, #29464b);
+}
+
+[data-theme="dark"] .learning-banner h2 {
+  color: #8ed0cc;
+}

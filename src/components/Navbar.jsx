@@ -1,16 +1,17 @@
 
 import { useLocation } from "react-router-dom";
+import { useUser } from "../context/UserContext";
 
 const pageNames = {
   "/dashboard": "Dashboard",
   "/courses": "My Courses",
   "/tasks": "Tasks",
   "/profile": "Profile",
-  "/settings": "Settings",
 };
 
 function Navbar() {
   const location = useLocation();
+  const { currentUser } = useUser();
 
   const title = location.pathname.startsWith("/courses/")
     ? "Course Details"
@@ -42,7 +43,9 @@ function Navbar() {
           ♧<i />
         </button>
 
-        <div className="user-avatar" title="Student profile">S</div>
+       <div className="user-avatar" title={currentUser?.fullName || "Student profile"}>
+  {currentUser?.fullName?.trim().charAt(0).toUpperCase() || "S"}
+</div>
       </div>
     </header>
   );

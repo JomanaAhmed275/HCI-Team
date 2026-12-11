@@ -6,7 +6,8 @@ const links = [
   { to: "/courses", label: "Courses", icon: "▣" },
   { to: "/tasks", label: "Tasks", icon: "✓" },
   { to: "/profile", label: "Profile", icon: "♙" },
-  { to: "/settings", label: "Settings", icon: "⚙" },
+  { to: "/create-account", label: "Create Account", icon: "+" },
+
 ];
 
 function Sidebar() {
@@ -23,7 +24,9 @@ function Sidebar() {
           <NavLink
             key={link.to}
             to={link.to}
-            className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+            className={({ isActive }) =>
+              `nav-link ${isActive ? "active" : ""}`
+            }
           >
             <span className="nav-icon">{link.icon}</span>
             <span>{link.label}</span>
@@ -32,10 +35,21 @@ function Sidebar() {
       </nav>
 
       <div className="sidebar-bottom">
+        {/* <NavLink
+          to="/create-account"
+          className={({ isActive }) =>
+            `nav-link ${isActive ? "active" : ""}`
+          }
+        >
+          <span className="nav-icon">＋</span>
+          <span>Create Account</span>
+        </NavLink> */}
+
         <NavLink to="/dashboard" className="nav-link logout-link">
           <span className="nav-icon">↪</span>
           <span>Logout</span>
         </NavLink>
+
         <small>© 2026 Campus Flow</small>
       </div>
     </aside>

@@ -1,9 +1,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { getUserById, updateUser, getCourses } from "../services/api";
+import { useUser } from "../context/UserContext";
 import "../styles/Profile.css";
-
-const CURRENT_USER_ID = "1";
+import "../styles/Settings.css";
 
 const courseImages = [
     "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700",
@@ -15,15 +15,27 @@ const courseImages = [
 const getCourseImage = (course, index) => {
     const title = (course.courseTitle || "").toLowerCase();
 
-    if (title.includes("react") || title.includes("javascript") || title.includes("programming")) {
+    if (
+        title.includes("react") ||
+        title.includes("javascript") ||
+        title.includes("programming")
+    ) {
         return courseImages[1];
     }
 
-    if (title.includes("design") || title.includes("ui") || title.includes("ux")) {
+    if (
+        title.includes("design") ||
+        title.includes("ui") ||
+        title.includes("ux")
+    ) {
         return courseImages[2];
     }
 
-    if (title.includes("html") || title.includes("css") || title.includes("web")) {
+    if (
+        title.includes("html") ||
+        title.includes("css") ||
+        title.includes("web")
+    ) {
         return courseImages[3];
     }
 
@@ -31,7 +43,20 @@ const getCourseImage = (course, index) => {
 };
 
 function Profile() {
+    const { currentUser, updateCurrentUser } = useUser();
+    const currentUserId = String(currentUser?.id || "1");
+
+    const [theme, setTheme] = useState(
+        localStorage.getItem("campus-flow-theme") || "light"
+    );
+
+    useEffect(() => {
+        document.documentElement.dataset.theme = theme;
+        localStorage.setItem("campus-flow-theme", theme);
+    }, [theme]);
+
     const [user, setUser] = useState(null);
+
     const [formData, setFormData] = useState({
         fullName: "",
         email: "",
@@ -43,11 +68,11 @@ function Profile() {
 
     const [courses, setCourses] = useState([]);
     const [isEditing, setIsEditing] = useState(false);
-    
 
     const [loading, setLoading] = useState(true);
     const [coursesLoading, setCoursesLoading] = useState(true);
     const [saving, setSaving] = useState(false);
+
     const [error, setError] = useState("");
     const [coursesError, setCoursesError] = useState("");
     const [success, setSuccess] = useState("");
@@ -60,27 +85,34 @@ function Profile() {
                 setLoading(true);
                 setError("");
 
-                const currentUser = await getUserById(CURRENT_USER_ID);
+                const loadedUser = await getUserById(currentUserId);
 
-                setUser(currentUser);
+                const profileUser = {
+                    ...loadedUser,
+                    avatar: currentUser?.avatar || loadedUser.avatar || "",
+                };
+
+                setUser(profileUser);
+
                 setFormData({
-                    fullName: currentUser.fullName || "",
-                    email: currentUser.email || "",
-                    major: currentUser.major || "",
-                    university: currentUser.university || "",
-                    bio: currentUser.bio || "",
-                    avatar: currentUser.avatar || "",
+                    fullName: profileUser.fullName || "",
+                    email: profileUser.email || "",
+                    major: profileUser.major || "",
+                    university: profileUser.university || "",
+                    bio: profileUser.bio || "",
+                    avatar: profileUser.avatar,
                 });
-                // eslint-disable-next-line no-unused-vars
             } catch (err) {
+                console.error("Profile loading error:", err);
                 setError("Unable to load profile. Please try again.");
+                setUser(null);
             } finally {
                 setLoading(false);
             }
         };
 
         loadProfile();
-    }, []);
+    }, [currentUserId]);
 
     useEffect(() => {
         const loadCourses = async () => {
@@ -91,12 +123,12 @@ function Profile() {
                 const allCourses = await getCourses();
 
                 const userCourses = allCourses.filter(
-                    (course) => String(course.userId) === CURRENT_USER_ID
+                    (course) => String(course.userId) === currentUserId
                 );
 
                 setCourses(userCourses);
-                // eslint-disable-next-line no-unused-vars
             } catch (err) {
+                console.error("Courses loading error:", err);
                 setCoursesError("Unable to load your courses. Please try again.");
             } finally {
                 setCoursesLoading(false);
@@ -104,9 +136,7 @@ function Profile() {
         };
 
         loadCourses();
-    }, []);
-
- 
+    }, [currentUserId]);
 
     const handleChange = (event) => {
         const { name, value } = event.target;
@@ -189,23 +219,43 @@ function Profile() {
             setError("");
             setSuccess("");
 
-            const updatedUser = await updateUser(user.id, formData);
+            const dataToSave = {
+                fullName: formData.fullName,
+                email: formData.email,
+                major: formData.major,
+                university: formData.university,
+                bio: formData.bio,
+            };
 
-            setUser(updatedUser);
+            const updatedUser = await updateUser(user.id, dataToSave);
+
+            const finalUser = {
+                ...user,
+                ...updatedUser,
+                avatar: formData.avatar || user.avatar || "",
+            };
+
+            setUser(finalUser);
+            updateCurrentUser(finalUser);
+
             setFormData({
-                fullName: updatedUser.fullName || "",
-                email: updatedUser.email || "",
-                major: updatedUser.major || "",
-                university: updatedUser.university || "",
-                bio: updatedUser.bio || "",
-                avatar: updatedUser.avatar || "",
+                fullName: finalUser.fullName || "",
+                email: finalUser.email || "",
+                major: finalUser.major || "",
+                university: finalUser.university || "",
+                bio: finalUser.bio || "",
+                avatar: finalUser.avatar,
             });
 
             setIsEditing(false);
             setSuccess("Your profile has been updated successfully.");
-            // eslint-disable-next-line no-unused-vars
         } catch (err) {
-            setError("Unable to save changes. Please try again.");
+            console.error("Profile update error:", err.response?.data || err);
+
+            setError(
+                err.response?.data?.message ||
+                "Unable to save changes. Please try again."
+            );
         } finally {
             setSaving(false);
         }
@@ -222,14 +272,17 @@ function Profile() {
     if (!user) {
         return (
             <div className="profile-page">
-                <p className="profile-error">{error || "Profile not found."}</p>
+                <p className="profile-error">
+                    {error || "Profile not found."}
+                </p>
             </div>
         );
     }
 
     return (
-        <main className={`profile-page`}>
+        <main className="profile-page">
             <div className="profile-container">
+
                 <div className="profile-heading">
                     <div>
                         <p className="profile-eyebrow">ACCOUNT</p>
@@ -240,26 +293,42 @@ function Profile() {
                     </div>
 
                     {!isEditing && (
-                        <button className="edit-profile-btn" onClick={handleEdit}>
+                        <button
+                            className="edit-profile-btn"
+                            onClick={handleEdit}
+                        >
                             <span>✎</span> Edit Profile
                         </button>
                     )}
                 </div>
 
-                {error && <div className="profile-alert error">{error}</div>}
-                {success && <div className="profile-alert success">{success}</div>}
+                {error && (
+                    <div className="profile-alert error">
+                        {error}
+                    </div>
+                )}
+
+                {success && (
+                    <div className="profile-alert success">
+                        {success}
+                    </div>
+                )}
 
                 <section className="profile-card profile-overview">
                     <div className="profile-cover"></div>
 
                     <div className="profile-overview-content">
+
                         <div
                             className={`profile-avatar-wrapper ${isEditing ? "editable" : ""}`}
                             onClick={handleImageClick}
                             role={isEditing ? "button" : undefined}
                             tabIndex={isEditing ? 0 : undefined}
                             onKeyDown={(event) => {
-                                if (isEditing && (event.key === "Enter" || event.key === " ")) {
+                                if (
+                                    isEditing &&
+                                    (event.key === "Enter" || event.key === " ")
+                                ) {
                                     event.preventDefault();
                                     handleImageClick();
                                 }
@@ -278,7 +347,6 @@ function Profile() {
                             {isEditing && (
                                 <div className="avatar-edit-overlay">
                                     <span>
-
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
                                             width="22"
@@ -322,6 +390,7 @@ function Profile() {
 
                 <form onSubmit={handleSave}>
                     <section className="profile-card profile-info-card">
+
                         <div className="section-heading">
                             <div>
                                 <h2>Personal Information</h2>
@@ -331,6 +400,7 @@ function Profile() {
                         </div>
 
                         <div className="profile-fields">
+
                             <div className="profile-field">
                                 <label htmlFor="fullName">Full Name</label>
                                 <input
@@ -405,7 +475,11 @@ function Profile() {
                                     Cancel
                                 </button>
 
-                                <button type="submit" className="save-btn" disabled={saving}>
+                                <button
+                                    type="submit"
+                                    className="save-btn"
+                                    disabled={saving}
+                                >
                                     {saving ? "Saving..." : "Save Changes"}
                                 </button>
                             </div>
@@ -414,47 +488,85 @@ function Profile() {
                 </form>
 
                 <section className="my-courses-section">
+
                     <div className="courses-heading">
                         <div>
-                            <p className="profile-eyebrow">YOUR LEARNING JOURNEY</p>
+                            <p className="profile-eyebrow">
+                                YOUR LEARNING JOURNEY
+                            </p>
                             <h2>My Courses</h2>
-                            <p>Explore the courses you're currently enrolled in.</p>
+                            <p>
+                                Explore the courses you're currently enrolled in.
+                            </p>
                         </div>
 
                         <div className="courses-count">
                             <strong>{courses.length}</strong>
-                            <span>{courses.length === 1 ? "Course" : "Courses"}</span>
+                            <span>
+                                {courses.length === 1 ? "Course" : "Courses"}
+                            </span>
                         </div>
                     </div>
 
                     {coursesLoading ? (
-                        <p className="profile-message">Loading your courses...</p>
+                        <p className="profile-message">
+                            Loading your courses...
+                        </p>
                     ) : coursesError ? (
-                        <p className="profile-error">{coursesError}</p>
+                        <p className="profile-error">
+                            {coursesError}
+                        </p>
                     ) : courses.length === 0 ? (
                         <div className="empty-courses">
-                            <span>📚</span>
+
+                            <span className="empty-courses-icon">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="38"
+                                    height="38"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.6"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                >
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                                    <path d="M8 7h8M8 11h6" />
+                                </svg>
+                            </span>
+
                             <h3>No courses yet</h3>
-                            <p>Courses linked to your account will appear here.</p>
+                            <p>
+                                Courses linked to your account will appear here.
+                            </p>
                         </div>
                     ) : (
                         <div className="profile-courses-grid">
                             {courses.map((course, index) => (
-                                <article className="profile-course-card" key={course.id}>
+                                <article
+                                    className="profile-course-card"
+                                    key={course.id}
+                                >
                                     <div className="course-image-wrapper">
                                         <img
                                             src={course.image || getCourseImage(course, index)}
                                             alt={course.courseTitle}
                                         />
-                                        <span className="course-code">{course.code}</span>
+                                        <span className="course-code">
+                                            {course.code}
+                                        </span>
                                     </div>
 
                                     <div className="course-card-content">
                                         <h3>{course.courseTitle}</h3>
+
                                         <p className="course-instructor">
                                             <span>👨‍🏫</span>
                                             {course.instructor || "Instructor not specified"}
                                         </p>
+
                                         <p className="course-description">
                                             {course.description || "No course description available."}
                                         </p>
@@ -463,9 +575,40 @@ function Profile() {
                             ))}
                         </div>
                     )}
+
                 </section>
 
-            
+                <section className="settings-card profile-appearance">
+                    <div className="settings-section-title">
+                        <div className="settings-icon">◐</div>
+                        <div>
+                            <h2>Appearance</h2>
+                            <p>Customize how Campus Flow looks.</p>
+                        </div>
+                    </div>
+
+                    <div className="settings-option">
+                        <div>
+                            <h3>
+                                {theme === "dark" ? "Dark Mode" : "Light Mode"}
+                            </h3>
+                            <p>Switch between light and dark themes.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            className={`settings-switch ${theme === "dark" ? "active" : ""}`}
+                            onClick={() =>
+                                setTheme(theme === "light" ? "dark" : "light")
+                            }
+                            aria-label="Toggle dark mode"
+                            aria-pressed={theme === "dark"}
+                        >
+                            <span></span>
+                        </button>
+                    </div>
+                </section>
+
             </div>
         </main>
     );

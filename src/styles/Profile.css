@@ -800,3 +800,136 @@ background: white;
   border-radius: 16px;
   margin-top: 0;
 }
+/* Appearance Section */
+.profile-appearance {
+    margin: 28px 0;
+    padding: 25px 28px;
+    background: #ffffff;
+    border: 1px solid #e8edf0;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(30, 50, 70, 0.04);
+}
+
+.settings-section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.settings-section-title h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    color: #202d3d;
+}
+
+.settings-section-title p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #7b8794;
+}
+
+.settings-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #f1eaff;
+    color: #805ad5;
+    flex-shrink: 0;
+}
+
+.settings-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0 5px;
+    border-top: 1px solid #edf0f2;
+}
+
+.settings-option h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 650;
+    color: #263445;
+}
+
+.settings-option p {
+    margin: 0;
+    font-size: 13px;
+    color: #89939f;
+}
+
+/* Toggle Switch */
+.settings-switch {
+    width: 50px;
+    height: 28px;
+    padding: 3px;
+    border: none;
+    border-radius: 30px;
+    background: #d5d9df;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    flex-shrink: 0;
+}
+
+.settings-switch span {
+    display: block;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.3s ease;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.settings-switch.active {
+    background: #805ad5;
+}
+
+.settings-switch.active span {
+    transform: translateX(22px);
+}
+
+/* Dark Theme - Campus Flow */
+[data-theme="dark"] .profile-appearance {
+    background: #202f38;
+    border-color: #344b55;
+    box-shadow: none;
+}
+
+[data-theme="dark"] .settings-section-title h2,
+[data-theme="dark"] .settings-option h4 {
+    color: #f2f7f8;
+}
+
+[data-theme="dark"] .settings-section-title p,
+[data-theme="dark"] .settings-option p {
+    color: #a8bbc1;
+}
+
+[data-theme="dark"] .settings-option {
+    border-top-color: #344b55;
+}
+
+[data-theme="dark"] .settings-icon {
+    background: #29444b;
+    color: #72c5c1;
+}
+
+[data-theme="dark"] .settings-switch.active {
+    background: #319b98;
+}
+@media (max-width: 600px) {
+    .profile-appearance {
+        padding: 20px;
+    }
+
+    .settings-section-title h2 {
+        font-size: 19px;
+    }
+}

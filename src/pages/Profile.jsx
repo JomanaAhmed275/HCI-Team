@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { getUserById, updateUser, getCourses } from "../services/api";
 import { useUser } from "../context/UserContext";
 import "../styles/Profile.css";
-import "../styles/Settings.css";
 
 const courseImages = [
     "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700",

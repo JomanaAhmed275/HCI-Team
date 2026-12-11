@@ -33,10 +33,7 @@ function Navbar() {
       </div>
 
       <div className="topbar-actions">
-        <div className="topbar-search">
-          <span>⌕</span>
-          <span>Campus Flow</span>
-        </div>
+      
 
         <button className="icon-button" type="button" aria-label="Notifications">
           ♧<i />

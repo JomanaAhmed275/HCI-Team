@@ -1,0 +1,7 @@
+.courses-page-heading { display:flex; align-items:center; justify-content:space-between; gap:15px; }
+.courses-page-heading h2 { font-size:18px; }
+.courses-page-heading p { margin-top:5px; color:var(--secondary-text); font-size:12px; }
+.course-card-actions { display:flex; align-items:center; gap:9px; margin-top:13px; flex-wrap:wrap; }
+.edit-course-link, .delete-course-link { border:0; background:transparent; color:var(--primary); font-size:11px; font-weight:700; padding:8px 5px; }
+.delete-course-link { color:#b42318; }
+.courses-page .empty-state .primary-action { margin-top:15px; }

@@ -5,6 +5,8 @@ import Courses from "./pages/Courses";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
+import CourseDetails from "./pages/CourseDetails";
+import CourseForm from "./pages/CourseForm";
 
 function App() {
   return (
@@ -14,11 +16,10 @@ function App() {
         <Route element={<AppLayout />}>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/courses" element={<Courses />} />
-          <Route
-            path="/courses/:id"
-            element={<PlaceholderPage title="Course Details" />}
-          />
+         <Route path="/courses" element={<Courses />} />
+<Route path="/courses/new" element={<CourseForm />} />
+<Route path="/courses/:id/edit" element={<CourseForm />} />
+<Route path="/courses/:id" element={<CourseDetails />} />
           <Route path="/tasks" element={<PlaceholderPage title="Tasks" />} />
           <Route
             path="/tasks/:id"

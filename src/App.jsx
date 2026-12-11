@@ -1,69 +1,30 @@
-
-import { useEffect, useState } from "react";
-import { getUsers, addCourse, getCourses } from "./services/api";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import AppLayout from "./components/AppLayout";
+import Dashboard from "./pages/Dashboard";
+import Courses from "./pages/Courses";
+import PlaceholderPage from "./pages/PlaceholderPage";
 
 function App() {
-  const [users, setUsers] = useState([]);
-  const [courses, setCourses] = useState([]);
-  const [selectedUserId, setSelectedUserId] = useState("");
-
-  useEffect(() => {
-    getUsers().then(setUsers);
-    getCourses().then(setCourses);
-  }, []);
-
-  const handleAddCourse = async () => {
-    const selectedUser = users.find(
-      (user) => user.id === selectedUserId
-    );
-
-    if (!selectedUser) return;
-
-    const newCourse = {
-      courseTitle: "React Advanced",
-      code: "REACT201",
-      instructor: "Ahmed Hassan",
-      description: "Advanced React concepts",
-      userId: selectedUser.id
-    };
-
-    await addCourse(newCourse);
-
-    const updatedCourses = await getCourses();
-    setCourses(updatedCourses);
-
-    alert("Course added successfully!");
-  };
-
   return (
-    <div>
-      <h1>Test Add Course</h1>
-
-      <select
-        value={selectedUserId}
-        onChange={(e) => setSelectedUserId(e.target.value)}
-      >
-        <option value="">Select User</option>
-
-        {users.map((user) => (
-          <option key={user.id} value={user.id}>
-            {user.fullName}
-          </option>
-        ))}
-      </select>
-
-      <button onClick={handleAddCourse}>
-        Add Course
-      </button>
-
-      <h2>Courses</h2>
-
-      {courses.map((course) => (
-        <p key={course.id}>
-          {course.courseTitle} - User ID: {course.userId}
-        </p>
-      ))}
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/courses" element={<Courses />} />
+          {/* Person 2 will replace this placeholder with CourseDetails. */}
+          <Route
+            path="/courses/:id"
+            element={<PlaceholderPage title="Course Details" />}
+          />
+          {/* Other team members can replace these placeholders with their pages. */}
+          <Route path="/tasks" element={<PlaceholderPage title="Tasks" />} />
+          <Route path="/tasks/:id" element={<PlaceholderPage title="Task Details" />} />
+          <Route path="/settings" element={<PlaceholderPage title="Profile & Settings" />} />
+          <Route path="*" element={<PlaceholderPage title="Page not found" />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

@@ -1,27 +1,34 @@
 
 import { useLocation } from "react-router-dom";
+import { useUser } from "../context/UserContext";
 
 const pageNames = {
   "/dashboard": "Dashboard",
   "/courses": "My Courses",
   "/tasks": "Tasks",
   "/profile": "Profile",
-  "/settings": "Settings",
+  "/create-account": "Create Account",
 };
 
 function Navbar() {
   const location = useLocation();
+  const { currentUser } = useUser();
 
   const title =
     location.pathname === "/tasks/create"
       ? "New Task"
       : location.pathname === "/tasks/manage"
         ? "Manage Tasks"
-        : location.pathname.startsWith("/courses/")
-          ? "Course Details"
-          : location.pathname.startsWith("/tasks/")
-            ? "Task Details"
-            : pageNames[location.pathname] || "Campus Flow";
+        : location.pathname === "/courses/new"
+          ? "Add New Course"
+          : location.pathname.startsWith("/courses/") &&
+              location.pathname.endsWith("/edit")
+            ? "Edit Course"
+            : location.pathname.startsWith("/courses/")
+              ? "Course Details"
+              : location.pathname.startsWith("/tasks/")
+                ? "Task Details"
+                : pageNames[location.pathname] || "Campus Flow";
 
   const subtitles = {
     "/dashboard": "Keep going, you're doing great!",
@@ -30,10 +37,13 @@ function Navbar() {
     "/tasks/create": "Create and organize your tasks",
     "/tasks/manage": "Create and edit your tasks",
     "/profile": "Manage your profile",
-    "/settings": "Customize your preferences",
+    "/create-account": "Create a new student account",
   };
 
   const subtitle = subtitles[location.pathname];
+
+  const userInitial =
+    currentUser?.fullName?.trim().charAt(0).toUpperCase() || "S";
 
   return (
     <header className="topbar">
@@ -56,8 +66,11 @@ function Navbar() {
           ♧<i />
         </button>
 
-        <div className="user-avatar" title="Student profile">
-          S
+        <div
+          className="user-avatar"
+          title={currentUser?.fullName || "Student profile"}
+        >
+          {userInitial}
         </div>
       </div>
     </header>

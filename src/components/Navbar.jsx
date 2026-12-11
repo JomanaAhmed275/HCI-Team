@@ -12,15 +12,25 @@ const pageNames = {
 function Navbar() {
   const location = useLocation();
 
-  const title = location.pathname.startsWith("/courses/")
-    ? "Course Details"
-    : location.pathname.startsWith("/tasks/")
-      ? "Task Details"
-      : pageNames[location.pathname] || "Campus Flow";
+  const title =
+    location.pathname === "/tasks/create"
+      ? "New Task"
+      : location.pathname === "/tasks/manage"
+        ? "Manage Tasks"
+        : location.pathname.startsWith("/courses/")
+          ? "Course Details"
+          : location.pathname.startsWith("/tasks/")
+            ? "Task Details"
+            : pageNames[location.pathname] || "Campus Flow";
 
   const subtitles = {
     "/dashboard": "Keep going, you're doing great!",
     "/courses": "Manage your courses and view details",
+    "/tasks": "Manage and organize your tasks",
+    "/tasks/create": "Create and organize your tasks",
+    "/tasks/manage": "Create and edit your tasks",
+    "/profile": "Manage your profile",
+    "/settings": "Customize your preferences",
   };
 
   const subtitle = subtitles[location.pathname];
@@ -33,13 +43,22 @@ function Navbar() {
       </div>
 
       <div className="topbar-actions">
-      
+        <div className="topbar-search">
+          <span>⌕</span>
+          <span>Campus Flow</span>
+        </div>
 
-        <button className="icon-button" type="button" aria-label="Notifications">
+        <button
+          className="icon-button"
+          type="button"
+          aria-label="Notifications"
+        >
           ♧<i />
         </button>
 
-        <div className="user-avatar" title="Student profile">S</div>
+        <div className="user-avatar" title="Student profile">
+          S
+        </div>
       </div>
     </header>
   );

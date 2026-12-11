@@ -10,7 +10,7 @@ const avatars = [
   "https://png.pngtree.com/png-clipart/20230927/original/pngtree-man-avatar-image-for-profile-png-image_13001877.png",
   "https://img.magnific.com/free-vector/smiling-young-man-illustration_1308-174669.jpg",
   "https://t4.ftcdn.net/jpg/08/23/95/89/360_F_823958944_1c9covIC7Tl7eyJtWoTiXc0L4vP6f43q.jpg",
-  "https://i.etsystatic.com/24231833/r/il/ad2d4d/7301492286/il_fullxfull.7301492286_6wtm.jpg",
+  "https://media.licdn.com/dms/image/v2/D5610AQFgOF8uzCwR3w/image-shrink_800/image-shrink_800/0/1707746429259?e=2147483647&v=beta&t=CtET9Rd6ZontkJ898WXZ_x8i3ZdaDT4Y-ARQD1ecCYU",
   "https://img.magnific.com/premium-psd/3d-render-young-businesswoman-with-long-brown-hair-wearing-light-blue-blazer-white-shirt-she-looks-friendly-approachable-perfect-avatar-professional-woman_632498-32059.jpg?semt=ais_hybrid&w=740&q=80",
 ];
 

@@ -9,6 +9,7 @@
   --background: #F4F7F8;
   --surface: #FFFFFF;
   --surface-secondary: #F8FAFB;
+  --white: #FFFFFF;
   --text: #172B45;
   --secondary-text: #718096;
   --border: #E5EBEE;
@@ -20,6 +21,7 @@
   font-family: 'Plus Jakarta Sans', sans-serif;
   color: var(--text);
   background: var(--background);
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -32,6 +34,7 @@
   --background: #17252D;
   --surface: #22343E;
   --surface-secondary: #1C2D36;
+  --white: #22343E;
   --text: #EDF5F5;
   --secondary-text: #A6B8C0;
   --border: #344B56;

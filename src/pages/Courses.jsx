@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
-import { getCourses, getTasks } from "../services/api";
+import { Link } from "react-router-dom";
+import { deleteCourse, getCourses, getTasks } from "../services/api";
 import CourseCard from "../components/CourseCard";
+import ConfirmModal from "../components/ConfirmModal";
 import "../styles/Courses.css";
+import "../styles/CourseManagement.css";
+import "../styles/courseDetalis.css";
 
 function getCategory(course) {
   const text = `${course.courseTitle || ""} ${course.code || ""}`.toLowerCase();
@@ -27,29 +31,26 @@ function Courses() {
   const [sortBy, setSortBy] = useState("dueDate");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [courseToDelete, setCourseToDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+
+  const loadData = async () => {
+    try {
+      setLoading(true);
+      setError("");
+      const [coursesData, tasksData] = await Promise.all([getCourses(), getTasks()]);
+      setCourses(Array.isArray(coursesData) ? coursesData : []);
+      setTasks(Array.isArray(tasksData) ? tasksData : []);
+    } catch (err) {
+      console.error(err);
+      setError("Couldn't load courses. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    let isMounted = true;
-
-    async function loadCourses() {
-      try {
-        setLoading(true);
-        setError("");
-        const [coursesData, tasksData] = await Promise.all([getCourses(), getTasks()]);
-        if (isMounted) {
-          setCourses(Array.isArray(coursesData) ? coursesData : []);
-          setTasks(Array.isArray(tasksData) ? tasksData : []);
-        }
-      } catch (err) {
-        if (isMounted) setError("Couldn't load courses. Please try again.");
-        console.error(err);
-      } finally {
-        if (isMounted) setLoading(false);
-      }
-    }
-
-    loadCourses();
-    return () => { isMounted = false; };
+    loadData();
   }, []);
 
   const filteredCourses = useMemo(() => {
@@ -65,27 +66,46 @@ function Courses() {
 
     result.sort((a, b) => {
       if (sortBy === "name") return (a.courseTitle || "").localeCompare(b.courseTitle || "");
-      if (sortBy === "dueDate") return getCourseDeadline(a, tasks).localeCompare(getCourseDeadline(b, tasks));
-      return 0;
+      return getCourseDeadline(a, tasks).localeCompare(getCourseDeadline(b, tasks));
     });
-
     return result;
   }, [courses, tasks, search, category, sortBy]);
 
+  const confirmDelete = async () => {
+    if (!courseToDelete) return;
+    try {
+      setDeleting(true);
+      await deleteCourse(courseToDelete.id);
+      setCourses((current) => current.filter((course) => String(course.id) !== String(courseToDelete.id)));
+      setCourseToDelete(null);
+    } catch (err) {
+      console.error(err);
+      setError("Couldn't delete this course. Please try again.");
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   if (loading) return <div className="state-message">Loading courses...</div>;
-  if (error) return <div className="state-message error-state">{error}</div>;
 
   return (
     <section className="courses-page">
+      <div className="courses-page-heading">
+        <div>
+          <h2>All Courses</h2>
+          <p>Organize your learning and keep track of each course.</p>
+        </div>
+        <Link className="primary-action" to="/courses/new">+ Add Course</Link>
+      </div>
+
+      {error && <div className="inline-error">{error}</div>}
+
       <div className="courses-toolbar">
         <div className="category-filters">
           {["All", "Computer Science", "Programming", "Database", "Other"].map((item) => (
-            <button
-              key={item}
-              type="button"
+            <button key={item} type="button"
               className={`filter-chip ${category === item ? "selected" : ""}`}
-              onClick={() => setCategory(item)}
-            >
+              onClick={() => setCategory(item)}>
               {item}
             </button>
           ))}
@@ -100,20 +120,16 @@ function Courses() {
       </div>
 
       <div className="courses-search-row">
-        <input
-          type="search"
-          placeholder="Search courses by name, code, or instructor..."
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
+        <input type="search" placeholder="Search by course name, code, or instructor..."
+          value={search} onChange={(event) => setSearch(event.target.value)} />
         <span>{filteredCourses.length} courses</span>
       </div>
 
       {filteredCourses.length === 0 ? (
         <div className="empty-state">
-          <span>📚</span>
-          <h3>No courses found</h3>
+          <span>📚</span><h3>No courses found</h3>
           <p>Try changing your search or selected category.</p>
+          <Link className="primary-action" to="/courses/new">Add your first course</Link>
         </div>
       ) : (
         <div className="courses-grid">
@@ -123,10 +139,21 @@ function Courses() {
               course={course}
               index={index}
               tasks={tasks.filter((task) => String(task.courseId) === String(course.id))}
+              onDelete={() => setCourseToDelete(course)}
             />
           ))}
         </div>
       )}
+
+      <ConfirmModal
+        open={Boolean(courseToDelete)}
+        title="Delete this course?"
+        message="The course will be removed. Tasks linked to it are not automatically deleted and may remain without a course."
+        confirmText={deleting ? "Deleting..." : "Delete Course"}
+        busy={deleting}
+        onCancel={() => setCourseToDelete(null)}
+        onConfirm={confirmDelete}
+      />
     </section>
   );
 }

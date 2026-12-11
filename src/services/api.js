@@ -1,7 +1,5 @@
-
 import axios from "axios";
 
-// API Endpoints
 const USERS_API = "https://6b1968ff024dcaf4a4c23e9c.mockapi.io/api/v1/users";
 const COURSES_API = "https://6b19593c024dcaf4a4c22b33.mockapi.io/api/v1/courses";
 const TASKS_API = "https://6b19593c024dcaf4a4c22b33.mockapi.io/api/v1/tasks";
@@ -15,97 +13,26 @@ const api = axios.create({
 });
 
 // ================= USERS =================
-
-// Get all users
-export const getUsers = async () => {
-  const response = await api.get(USERS_API);
-  return response.data;
-};
-
-// Get one user
-export const getUserById = async (userId) => {
-  const response = await api.get(`${USERS_API}/${userId}`);
-  return response.data;
-};
-
-// Create user (Sign Up)
-export const addUser = async (userData) => {
-  const response = await api.post(USERS_API, userData);
-  return response.data;
-};
-
-// Update user (Profile)
-export const updateUser = async (userId, updatedData) => {
-  const response = await api.patch(`${USERS_API}/${userId}`, updatedData);
-  return response.data;
-};
-
-// Delete user
-export const deleteUser = async (userId) => {
-  const response = await api.delete(`${USERS_API}/${userId}`);
-  return response.data;
-};
+export const getUsers = async () => (await api.get(USERS_API)).data;
+export const getUserById = async (userId) => (await api.get(`${USERS_API}/${userId}`)).data;
+export const addUser = async (userData) => (await api.post(USERS_API, userData)).data;
+export const updateUser = async (userId, updatedData) => (await api.patch(`${USERS_API}/${userId}`, updatedData)).data;
+export const deleteUser = async (userId) => (await api.delete(`${USERS_API}/${userId}`)).data;
 
 // ================= COURSES =================
-
-// Get all courses
-export const getCourses = async () => {
-  const response = await api.get(COURSES_API);
-  return response.data;
-};
-
-// Get one course
-export const getCourseById = async (courseId) => {
-  const response = await api.get(`${COURSES_API}/${courseId}`);
-  return response.data;
-};
-
-// Add course
-export const addCourse = async (courseData) => {
-  const response = await api.post(COURSES_API, courseData);
-  return response.data;
-};
-
-// Update course
-export const updateCourse = async (courseId, updatedData) => {
-  const response = await api.patch(`${COURSES_API}/${courseId}`, updatedData);
-  return response.data;
-};
-
-// Delete course
-export const deleteCourse = async (courseId) => {
-  const response = await api.delete(`${COURSES_API}/${courseId}`);
-  return response.data;
-};
+export const getCourses = async () => (await api.get(COURSES_API)).data;
+export const getCourseById = async (courseId) => (await api.get(`${COURSES_API}/${courseId}`)).data;
+export const addCourse = async (courseData) => (await api.post(COURSES_API, courseData)).data;
+export const updateCourse = async (courseId, updatedData) => (await api.patch(`${COURSES_API}/${courseId}`, updatedData)).data;
+export const putCourse = async (courseId, courseData) => (await api.put(`${COURSES_API}/${courseId}`, courseData)).data;
+export const patchCourse = async (courseId, courseData) => (await api.patch(`${COURSES_API}/${courseId}`, courseData)).data;
+export const deleteCourse = async (courseId) => (await api.delete(`${COURSES_API}/${courseId}`)).data;
 
 // ================= TASKS =================
-
-// Get all tasks
-export const getTasks = async () => {
-  const response = await api.get(TASKS_API);
-  return response.data;
-};
-
-// Get one task
-export const getTaskById = async (taskId) => {
-  const response = await api.get(`${TASKS_API}/${taskId}`);
-  return response.data;
-};
-
-// Add task
-export const addTask = async (taskData) => {
-  const response = await api.post(TASKS_API, taskData);
-  return response.data;
-};
-
-// Update task
-export const updateTask = async (taskId, updatedData) => {
-  const response = await api.patch(`${TASKS_API}/${taskId}`, updatedData);
-  return response.data;
-};
-
-// Delete task
-export const deleteTask = async (taskId) => {
-  const response = await api.delete(`${TASKS_API}/${taskId}`);
-  return response.data;
-};
+export const getTasks = async () => (await api.get(TASKS_API)).data;
+export const getTaskById = async (taskId) => (await api.get(`${TASKS_API}/${taskId}`)).data;
+export const addTask = async (taskData) => (await api.post(TASKS_API, taskData)).data;
+export const updateTask = async (taskId, updatedData) => (await api.patch(`${TASKS_API}/${taskId}`, updatedData)).data;
+export const putTask = async (taskId, taskData) => (await api.put(`${TASKS_API}/${taskId}`, taskData)).data;
+export const patchTask = async (taskId, taskData) => (await api.patch(`${TASKS_API}/${taskId}`, taskData)).data;
+export const deleteTask = async (taskId) => (await api.delete(`${TASKS_API}/${taskId}`)).data;

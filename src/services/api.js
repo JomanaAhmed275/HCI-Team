@@ -108,10 +108,9 @@ export const addTask = async (taskData) => {
 
 // Update task
 export const updateTask = async (taskId, updatedData) => {
-  const response = await api.patch(`${TASKS_API}/${taskId}`, updatedData);
+  const response = await api.put(`${TASKS_API}/${taskId}`, updatedData);
   return response.data;
 };
-
 // Rana's task update methods
 export const putTask = async (taskId, taskData) => {
   const response = await api.put(`${TASKS_API}/${taskId}`, taskData);

@@ -53,10 +53,7 @@ function Navbar() {
       </div>
 
       <div className="topbar-actions">
-        <div className="topbar-search">
-          <span>⌕</span>
-          <span>Campus Flow</span>
-        </div>
+       
 
         <button
           className="icon-button"

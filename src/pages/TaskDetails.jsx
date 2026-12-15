@@ -270,13 +270,13 @@ function TaskDetails() {
             {course ? (
               <>
                 <div className="task-related-course">
-                  <div className="task-course-image">
-                    {course.image ? (
-                      <img src={course.image} alt={course.courseTitle} />
-                    ) : (
-                      <span>📚</span>
-                    )}
-                  </div>
+                <div className="task-course-image">
+  {course.image ? (
+    <img src={course.image} alt={course.courseTitle} />
+  ) : (
+   <i className="bi bi-book-half"></i>
+  )}
+</div>
 
                   <div className="task-course-info">
                     <h4>{course.courseTitle}</h4>

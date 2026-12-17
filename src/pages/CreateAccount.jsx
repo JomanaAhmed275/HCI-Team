@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { addUser } from "../services/api";
+import { addUser, getUsers } from "../services/api";
 import { useUser } from "../context/UserContext";
 import "../styles/CreateAccount.css";
 
@@ -38,24 +38,42 @@ function CreateAccount() {
     }));
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
 
-    try {
-      setLoading(true);
-      setError("");
+const handleSubmit = async (event) => {
+  event.preventDefault();
 
-      const newUser = await addUser(formData);
+  try {
+    setLoading(true);
+    setError("");
 
-      loginUser(newUser);
-      navigate("/dashboard");
-    // eslint-disable-next-line no-unused-vars
-    } catch (err) {
-      setError("Unable to create your account. Please try again.");
-    } finally {
-      setLoading(false);
+    const normalizedEmail = formData.email.trim().toLowerCase();
+    const users = await getUsers();
+
+    const emailExists = users.some(
+      (user) => user.email?.trim().toLowerCase() === normalizedEmail
+    );
+
+    if (emailExists) {
+      setError("This email is already registered. Please use another email.");
+      return;
     }
-  };
+
+    const newUser = await addUser({
+      ...formData,
+      email: normalizedEmail,
+    });
+
+    loginUser(newUser);
+    navigate("/dashboard");
+
+  // eslint-disable-next-line no-unused-vars
+  } catch (err) {
+    setError("Unable to create your account. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   return (
     <main className="create-account-page">

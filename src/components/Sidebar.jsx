@@ -46,9 +46,11 @@ function Sidebar() {
         </NavLink> */}
 
         <NavLink to="/dashboard" className="nav-link logout-link">
-          <span className="nav-icon">↪</span>
-          <span>Logout</span>
-        </NavLink>
+  <span className="nav-icon ">
+    <i className="bi bi-trash3"></i>
+  </span>
+  <span>Delete Account</span>
+</NavLink>
 
         <small>© 2026 Campus Flow</small>
       </div>

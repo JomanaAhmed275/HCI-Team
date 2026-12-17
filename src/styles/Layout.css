@@ -71,3 +71,23 @@
   font-size: 17px;
   font-weight: 700;
 }
+.logout-link {
+  color: #d9534f;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+  font-size: 13px;
+}
+
+.logout-link .nav-icon {
+  color: #d9534f;
+}
+
+.logout-link:hover {
+  background-color: #fff0ef;
+  color: #c0392b;
+  transform: translateX(4px);
+}
+
+.logout-link:hover .nav-icon {
+  color: #c0392b;
+}

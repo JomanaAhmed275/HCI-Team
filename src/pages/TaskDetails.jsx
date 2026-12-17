@@ -264,8 +264,9 @@ function TaskDetails() {
                 <span className="task-section-label">COURSE</span>
                 <h3>Related Course</h3>
               </div>
-              <span className="task-course-icon">▣</span>
-            </div>
+<span className="task-course-icon">
+  <i className="bi bi-laptop"></i>
+</span>            </div>
 
             {course ? (
               <>

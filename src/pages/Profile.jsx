@@ -4,42 +4,25 @@ import { getUserById, updateUser, getCourses } from "../services/api";
 import { useUser } from "../context/UserContext";
 import "../styles/Profile.css";
 
-const courseImages = [
-    "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700",
-    "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=700",
-    "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=700",
-    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700",
-];
-
-const getCourseImage = (course, index) => {
-    const title = (course.courseTitle || "").toLowerCase();
-
-    if (
-        title.includes("react") ||
-        title.includes("javascript") ||
-        title.includes("programming")
-    ) {
-        return courseImages[1];
-    }
-
-    if (
-        title.includes("design") ||
-        title.includes("ui") ||
-        title.includes("ux")
-    ) {
-        return courseImages[2];
-    }
-
-    if (
-        title.includes("html") ||
-        title.includes("css") ||
-        title.includes("web")
-    ) {
-        return courseImages[3];
-    }
-
-    return courseImages[index % courseImages.length];
+const courseImages = {
+  REACT101: "https://i.pinimg.com/736x/14/52/01/1452016c57e52da425bf01245db5c4ef.jpg",
+  JS101: "https://i.pinimg.com/736x/d3/dd/45/d3dd45341bb7755df4b7439686006a69.jpg",
+  WEB101: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700",
+  REACT201: "https://i.pinimg.com/736x/2f/3b/08/2f3b0886b8e75f47f2850c7bd00aaf25.jpg",
+  UIUX101: "https://i.pinimg.com/1200x/9d/67/28/9d6728c5006f290836bc4fe2e679649b.jpg",
+  JAVA101: "https://i.pinimg.com/736x/40/c3/a4/40c3a48c9374f05dbf9c46f546043023.jpg",
+  DB101: "https://i.pinimg.com/736x/81/ae/b1/81aeb174c7172bc4ecffd0116949fd2a.jpg",
+  PY101: "https://i.pinimg.com/736x/c4/60/93/c4609393da4efdc54f38da780e1d3cde.jpg",
+  WEB201: "https://i.pinimg.com/736x/14/52/01/1452016c57e52da425bf01245db5c4ef.jpg",
+  SE101: "https://i.pinimg.com/736x/c4/60/93/c4609393da4efdc54f38da780e1d3cde.jpg",
+  DS101: "https://i.pinimg.com/736x/40/c3/a4/40c3a48c9374f05dbf9c46f546043023.jpg",
+  NET101: "https://i.pinimg.com/736x/81/ae/b1/81aeb174c7172bc4ecffd0116949fd2a.jpg",
+  JS201: "https://i.pinimg.com/736x/d3/dd/45/d3dd45341bb7755df4b7439686006a69.jpg",
 };
+
+const getCourseImage = (code) =>
+  courseImages[code] || courseImages.WEB101;
+
 
 function Profile() {
     const { currentUser, updateCurrentUser } = useUser();
@@ -543,16 +526,16 @@ function Profile() {
                         </div>
                     ) : (
                         <div className="profile-courses-grid">
-                            {courses.map((course, index) => (
+                            {courses.map((course) => (
                                 <article
                                     className="profile-course-card"
                                     key={course.id}
                                 >
                                     <div className="course-image-wrapper">
-                                        <img
-                                            src={course.image || getCourseImage(course, index)}
-                                            alt={course.courseTitle}
-                                        />
+                                      <img
+  src={getCourseImage(course.code)}
+  alt={course.courseTitle}
+/>
                                         <span className="course-code">
                                             {course.code}
                                         </span>

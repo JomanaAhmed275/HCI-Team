@@ -2,12 +2,11 @@
 import { NavLink } from "react-router-dom";
 
 const links = [
-  { to: "/dashboard", label: "Dashboard", icon: "⌂" },
-  { to: "/courses", label: "Courses", icon: "▣" },
-  { to: "/tasks", label: "Tasks", icon: "✓" },
-  { to: "/profile", label: "Profile", icon: "♙" },
-  { to: "/create-account", label: "Create Account", icon: "+" },
-
+  { to: "/dashboard", label: "Dashboard", icon: "bi-grid-1x2-fill" },
+{ to: "/courses", label: "Courses", icon: "bi-book" },
+  { to: "/tasks", label: "Tasks", icon: "bi-check2-square" },
+  { to: "/profile", label: "Profile", icon: "bi-person-circle" },
+  { to: "/create-account", label: "Create Account", icon: "bi-person-plus-fill" },
 ];
 
 function Sidebar() {
@@ -28,7 +27,8 @@ function Sidebar() {
               `nav-link ${isActive ? "active" : ""}`
             }
           >
-            <span className="nav-icon">{link.icon}</span>
+          <i className={`bi ${link.icon}`}></i>
+
             <span>{link.label}</span>
           </NavLink>
         ))}

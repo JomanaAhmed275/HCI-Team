@@ -9,6 +9,7 @@
   background: #EAF3F2;
   color: #172B45;
   border-top: 1px solid #D3E5E2;
+
 }
 
 .footer-illustration {
@@ -19,11 +20,12 @@
   opacity: 0.9;
   pointer-events: none;
 }
-
-.footer-illustration svg {
-  width: 100%;
-  height: auto;
+.footer-illustration img{
+ width: 60px;
+ float: right;
+ margin-top: 2rem;
 }
+
 
 .footer-main {
   position: relative;

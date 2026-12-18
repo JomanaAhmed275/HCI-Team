@@ -12,14 +12,7 @@ import avatar4 from "../assets/avatar 4.jpg";
 import avatar5 from "../assets/avatar 5.jfif";
 import avatar6 from "../assets/avatar 6.avif";
 
-const avatars = [
-  avatar1,
-  avatar2,
-  avatar3,
-  avatar4,
-  avatar5,
-  avatar6,
-];
+const avatars = [avatar1, avatar2, avatar3, avatar4, avatar5, avatar6,];
 
 function CreateAccount() {
   const navigate = useNavigate();

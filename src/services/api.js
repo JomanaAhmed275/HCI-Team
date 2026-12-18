@@ -35,10 +35,7 @@ export const addUser = async (userData) => {
 };
 
 // Update user (Profile)
-export const updateUser = async (userId, updatedData) => {
-  const response = await api.patch(`${USERS_API}/${userId}`, updatedData);
-  return response.data;
-};
+export const updateUser = async (userId, updatedData) => (await api.put(`${USERS_API}/${userId}`, updatedData)).data;
 
 // Delete user
 export const deleteUser = async (userId) => {
@@ -72,6 +69,17 @@ export const updateCourse = async (courseId, updatedData) => {
   return response.data;
 };
 
+// Rana's course update methods
+export const putCourse = async (courseId, courseData) => {
+  const response = await api.put(`${COURSES_API}/${courseId}`, courseData);
+  return response.data;
+};
+
+export const patchCourse = async (courseId, courseData) => {
+  const response = await api.patch(`${COURSES_API}/${courseId}`, courseData);
+  return response.data;
+};
+
 // Delete course
 export const deleteCourse = async (courseId) => {
   const response = await api.delete(`${COURSES_API}/${courseId}`);
@@ -100,7 +108,17 @@ export const addTask = async (taskData) => {
 
 // Update task
 export const updateTask = async (taskId, updatedData) => {
-  const response = await api.patch(`${TASKS_API}/${taskId}`, updatedData);
+  const response = await api.put(`${TASKS_API}/${taskId}`, updatedData);
+  return response.data;
+};
+// Rana's task update methods
+export const putTask = async (taskId, taskData) => {
+  const response = await api.put(`${TASKS_API}/${taskId}`, taskData);
+  return response.data;
+};
+
+export const patchTask = async (taskId, taskData) => {
+  const response = await api.patch(`${TASKS_API}/${taskId}`, taskData);
   return response.data;
 };
 

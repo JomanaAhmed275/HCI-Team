@@ -1,0 +1,178 @@
+
+.create-account-page {
+  width: 100%;
+  padding: 30px 20px 45px;
+}
+
+.create-account-container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.create-account-heading {
+  margin-bottom: 25px;
+}
+
+.create-account-eyebrow {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.create-account-heading h1 {
+  margin: 8px 0;
+  color: var(--text);
+  font-size: 28px;
+}
+
+.create-account-heading p {
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: 14px;
+}
+
+.create-account-card {
+  padding: 30px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.avatar-selection {
+  padding-bottom: 25px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--border);
+}
+
+.avatar-selection h3 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.avatar-selection p {
+  margin: 0 0 18px;
+  color: var(--secondary-text);
+  font-size: 13px;
+}
+
+.avatar-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.avatar-option {
+  width: 62px;
+  height: 62px;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: 0.2s ease;
+  border-color: var(--border);
+
+}
+
+.avatar-option.selected {
+  border-color: var(--primary);
+  background: var(--mint);
+}
+
+.avatar-option img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.create-account-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.create-account-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.create-account-field label {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.create-account-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: var(--surface-secondary);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.create-account-field input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--mint);
+}
+
+.create-account-field input::placeholder {
+  color: var(--secondary-text);
+  opacity: 0.8;
+}
+
+.create-account-submit {
+  width: 100%;
+  margin-top: 28px;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  background: var(--primary);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.create-account-submit:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.create-account-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.create-account-error {
+  margin: 18px 0 0;
+  color: #dc4545;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .create-account-page {
+    padding: 20px 12px 30px;
+  }
+
+  .create-account-card {
+    padding: 20px;
+  }
+
+  .create-account-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .create-account-heading h1 {
+    font-size: 23px;
+  }
+}

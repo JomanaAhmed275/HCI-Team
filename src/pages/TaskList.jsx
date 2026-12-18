@@ -11,14 +11,34 @@ import "../styles/tasks.css";
 export const STATUSES = ["To Do", "In Progress", "Completed"];
 export const PRIORITIES = ["High", "Medium", "Low"];
 
+// Make status values consistent (API may return "pending", "in-progress", ...)
+const normalizeStatus = (value = "") => {
+  const v = String(value).toLowerCase().trim().replace(/[\s_]+/g, "-");
+
+  if (v === "completed" || v === "complete" || v === "done") return "Completed";
+  if (v === "in-progress" || v === "inprogress") return "In Progress";
+
+  return "To Do";
+};
+
+// Make priority values consistent (API may return "high", "HIGH", ...)
+const normalizePriority = (value = "") => {
+  const v = String(value).toLowerCase().trim();
+
+  if (v === "high") return "High";
+  if (v === "low") return "Low";
+
+  return "Medium";
+};
+
 const normalizeTask = (task) => ({
   ...task,
   id: task.id ?? task.taskId,
   title: task.taskTitle ?? task.title ?? "",
   description: task.description ?? "",
   courseId: task.courseId ?? "",
-  status: task.status ?? "To Do",
-  priority: task.priority ?? "Medium",
+  status: normalizeStatus(task.status),
+  priority: normalizePriority(task.priority),
   deadline: task.deadline ?? task.dueDate ?? "",
 });
 
@@ -45,6 +65,9 @@ function TaskList() {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [priorityFilter, setPriorityFilter] = useState("all");
+  const [courseFilter, setCourseFilter] = useState("all");
+  const [sortBy, setSortBy] = useState("none");
   const [deletingId, setDeletingId] = useState(null);
 
   const loadData = async () => {
@@ -112,22 +135,88 @@ function TaskList() {
     return course?.courseTitle ?? course?.name ?? "Course";
   };
 
-  // Search and filter
+  // Search + filters (combined) + sorting
   const filteredTasks = useMemo(() => {
-    return tasks.filter((task) => {
-      const searchValue = search.toLowerCase();
+    const searchValue = search.trim().toLowerCase();
 
-      const matchesSearch =
-        task.title.toLowerCase().includes(searchValue) ||
-        task.description.toLowerCase().includes(searchValue);
+    const result = tasks.filter((task) => {
+      const matchesSearch = task.title
+        .toLowerCase()
+        .includes(searchValue);
 
       const matchesStatus =
-        statusFilter === "all" ||
-        task.status === statusFilter;
+        statusFilter === "all" || task.status === statusFilter;
 
-      return matchesSearch && matchesStatus;
+      const matchesPriority =
+        priorityFilter === "all" || task.priority === priorityFilter;
+
+      const matchesCourse =
+        courseFilter === "all" ||
+        String(task.courseId) === String(courseFilter);
+
+      return (
+        matchesSearch &&
+        matchesStatus &&
+        matchesPriority &&
+        matchesCourse
+      );
     });
-  }, [tasks, search, statusFilter]);
+
+    const dueTime = (task) => {
+      const time = new Date(task.deadline).getTime();
+      return Number.isNaN(time) ? null : time;
+    };
+
+    // Tasks without a valid due date always go last
+    const compareDue = (a, b, direction = 1) => {
+      const first = dueTime(a);
+      const second = dueTime(b);
+
+      if (first === null && second === null) return 0;
+      if (first === null) return 1;
+      if (second === null) return -1;
+
+      return (first - second) * direction;
+    };
+
+    const priorityRank = (task) => {
+      const index = PRIORITIES.indexOf(task.priority);
+      return index === -1 ? PRIORITIES.length : index;
+    };
+
+    if (sortBy === "dueAsc") {
+      result.sort((a, b) => compareDue(a, b, 1));
+    } else if (sortBy === "dueDesc") {
+      result.sort((a, b) => compareDue(a, b, -1));
+    } else if (sortBy === "priorityHigh") {
+      result.sort(
+        (a, b) =>
+          priorityRank(a) - priorityRank(b) || compareDue(a, b, 1)
+      );
+    } else if (sortBy === "priorityLow") {
+      result.sort(
+        (a, b) =>
+          priorityRank(b) - priorityRank(a) || compareDue(a, b, 1)
+      );
+    }
+
+    return result;
+  }, [tasks, search, statusFilter, priorityFilter, courseFilter, sortBy]);
+
+  const hasActiveFilters =
+    search.trim() !== "" ||
+    statusFilter !== "all" ||
+    priorityFilter !== "all" ||
+    courseFilter !== "all" ||
+    sortBy !== "none";
+
+  const resetFilters = () => {
+    setSearch("");
+    setStatusFilter("all");
+    setPriorityFilter("all");
+    setCourseFilter("all");
+    setSortBy("none");
+  };
 
   return (
     <div className="tasks-page">
@@ -184,7 +273,7 @@ function TaskList() {
         <input
           type="search"
           className="field"
-          placeholder="Search your tasks..."
+          placeholder="Search tasks by title..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -203,7 +292,65 @@ function TaskList() {
           ))}
         </select>
 
+        <select
+          className="field"
+          value={priorityFilter}
+          onChange={(e) => setPriorityFilter(e.target.value)}
+        >
+          <option value="all">All priorities</option>
+
+          {PRIORITIES.map((priority) => (
+            <option key={priority} value={priority}>
+              {priority}
+            </option>
+          ))}
+        </select>
+
+        <select
+          className="field"
+          value={courseFilter}
+          onChange={(e) => setCourseFilter(e.target.value)}
+        >
+          <option value="all">All courses</option>
+
+          {courses.map((course) => (
+            <option key={course.id} value={course.id}>
+              {course.courseTitle ?? course.name ?? "Course"}
+            </option>
+          ))}
+        </select>
+
+        <select
+          className="field"
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value)}
+        >
+          <option value="none">Sort by</option>
+          <option value="dueAsc">Due date: earliest first</option>
+          <option value="dueDesc">Due date: latest first</option>
+          <option value="priorityHigh">Priority: high → low</option>
+          <option value="priorityLow">Priority: low → high</option>
+        </select>
+
       </div>
+
+      {!loading && !error && (
+        <div className="task-results-bar">
+          <span>
+            Showing {filteredTasks.length} of {tasks.length} tasks
+          </span>
+
+          {hasActiveFilters && (
+            <button
+              type="button"
+              className="reset-filters-btn"
+              onClick={resetFilters}
+            >
+              Reset filters
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Loading */}
       {loading ? (
@@ -233,6 +380,16 @@ function TaskList() {
           <div className="empty-icon">✦</div>
           <h3>No tasks found</h3>
           <p>Add a new task or change your search filters.</p>
+
+          {hasActiveFilters && (
+            <button
+              type="button"
+              className="create-task-btn"
+              onClick={resetFilters}
+            >
+              Reset filters
+            </button>
+          )}
         </div>
 
       ) : (

@@ -5,7 +5,7 @@ import AppLayout from "./components/AppLayout";
 import Dashboard from "./pages/Dashboard";
 import Courses from "./pages/Courses";
 import Profile from "./pages/Profile";
-import PlaceholderPage from "./pages/PlaceholderPage";
+import NotFound from "./pages/NotFound";
 import TaskDetails from "./pages/TaskDetails";
 import TaskList from "./pages/TaskList";
 import CreateTask from "./pages/CreateTask";
@@ -43,10 +43,7 @@ function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/create-account" element={<CreateAccount />} />
 
-            <Route
-              path="*"
-              element={<PlaceholderPage title="Page not found" />}
-            />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </BrowserRouter>

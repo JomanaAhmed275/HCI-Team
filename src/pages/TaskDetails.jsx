@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { getTaskById, getCourseById, updateTask } from "../services/api";
+import NotFound from "./NotFound";
 import "../styles/TaskDetails.css";
 
 const statusOptions = [
@@ -19,6 +20,7 @@ function TaskDetails() {
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
   const [error, setError] = useState("");
+  const [notFound, setNotFound] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
 
   useEffect(() => {
@@ -26,6 +28,7 @@ function TaskDetails() {
       try {
         setLoading(true);
         setError("");
+        setNotFound(false);
 
         const taskData = await getTaskById(id);
         setTask(taskData);
@@ -40,6 +43,10 @@ function TaskDetails() {
         }
       } catch (error) {
         console.error("Task Details Error:", error);
+        if (error?.response?.status === 404) {
+          setNotFound(true);
+          return;
+        }
         setError("Unable to load task details. Please try again.");
       } finally {
         setLoading(false);
@@ -124,6 +131,17 @@ function TaskDetails() {
         <div className="task-details-spinner"></div>
         <p>Loading task details...</p>
       </div>
+    );
+  }
+
+  if (notFound) {
+    return (
+      <NotFound
+        title="Task not found"
+        message="This task doesn't exist or may have been deleted."
+        backTo="/tasks"
+        backLabel="Back to Tasks"
+      />
     );
   }
 

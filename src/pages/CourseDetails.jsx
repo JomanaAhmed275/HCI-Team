@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { deleteCourse, getCourses, getTasks } from "../services/api";
 import ConfirmModal from "../components/ConfirmModal";
+import NotFound from "./NotFound";
 import "../styles/CourseManagement.css";
 
 function CourseDetails() {
@@ -11,6 +12,7 @@ function CourseDetails() {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [notFound, setNotFound] = useState(false);
   const [showDelete, setShowDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
@@ -20,11 +22,12 @@ function CourseDetails() {
       try {
         setLoading(true);
         setError("");
+        setNotFound(false);
         const [allCourses, allTasks] = await Promise.all([getCourses(), getTasks()]);
         if (!active) return;
         const found = allCourses.find((item) => String(item.id) === String(id));
         if (!found) {
-          setError("Course not found.");
+          setNotFound(true);
           return;
         }
         setCourse(found);
@@ -55,6 +58,16 @@ function CourseDetails() {
   };
 
   if (loading) return <div className="management-state">Loading course details...</div>;
+  if (notFound) {
+    return (
+      <NotFound
+        title="Course not found"
+        message="This course doesn't exist or may have been deleted."
+        backTo="/courses"
+        backLabel="Back to Courses"
+      />
+    );
+  }
   if (error && !course) return <div className="management-state error-text">{error}<p><Link to="/courses">Back to Courses</Link></p></div>;
   if (!course) return null;
 

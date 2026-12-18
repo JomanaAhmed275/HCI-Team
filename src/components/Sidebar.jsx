@@ -35,16 +35,6 @@ function Sidebar() {
       </nav>
 
       <div className="sidebar-bottom">
-        {/* <NavLink
-          to="/create-account"
-          className={({ isActive }) =>
-            `nav-link ${isActive ? "active" : ""}`
-          }
-        >
-          <span className="nav-icon">＋</span>
-          <span>Create Account</span>
-        </NavLink> */}
-
 
         <small>© 2026 Campus Flow</small>
       </div>

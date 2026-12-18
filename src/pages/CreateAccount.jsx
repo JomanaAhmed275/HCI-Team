@@ -5,13 +5,20 @@ import { addUser, getUsers } from "../services/api";
 import { useUser } from "../context/UserContext";
 import "../styles/CreateAccount.css";
 
+import avatar1 from "../assets/avatar 1.jpg";
+import avatar2 from "../assets/avatar 2.png";
+import avatar3 from "../assets/avatar 3.avif";
+import avatar4 from "../assets/avatar 4.jpg";
+import avatar5 from "../assets/avatar 5.jfif";
+import avatar6 from "../assets/avatar 6.avif";
+
 const avatars = [
-  "https://t4.ftcdn.net/jpg/09/61/69/75/360_F_961697523_EFd1m8P4tdcwB0TYvlQAagqKR1xHSuwk.jpg",
-  "https://png.pngtree.com/png-clipart/20230927/original/pngtree-man-avatar-image-for-profile-png-image_13001877.png",
-  "https://img.magnific.com/free-vector/smiling-young-man-illustration_1308-174669.jpg",
-  "https://t4.ftcdn.net/jpg/08/23/95/89/360_F_823958944_1c9covIC7Tl7eyJtWoTiXc0L4vP6f43q.jpg",
-  "https://media.licdn.com/dms/image/v2/D5610AQFgOF8uzCwR3w/image-shrink_800/image-shrink_800/0/1707746429259?e=2147483647&v=beta&t=CtET9Rd6ZontkJ898WXZ_x8i3ZdaDT4Y-ARQD1ecCYU",
-  "https://img.magnific.com/premium-psd/3d-render-young-businesswoman-with-long-brown-hair-wearing-light-blue-blazer-white-shirt-she-looks-friendly-approachable-perfect-avatar-professional-woman_632498-32059.jpg?semt=ais_hybrid&w=740&q=80",
+  avatar1,
+  avatar2,
+  avatar3,
+  avatar4,
+  avatar5,
+  avatar6,
 ];
 
 function CreateAccount() {

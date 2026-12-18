@@ -75,19 +75,6 @@ function TaskDetails() {
     }
   };
 
-  const formatDate = (date) => {
-    if (!date) return "Not specified";
-
-    const parsedDate = new Date(`${date}T00:00:00`);
-
-    if (Number.isNaN(parsedDate.getTime())) return date;
-
-    return parsedDate.toLocaleDateString("en-US", {
-      month: "long",
-      day: "numeric",
-      year: "numeric",
-    });
-  };
 
   const getDeadlineInfo = () => {
     if (!task?.deadline) return "No deadline specified";
@@ -111,12 +98,7 @@ function TaskDetails() {
     return `${difference} days remaining`;
   };
 
-  const getStatusLabel = (status) => {
-    return (
-      statusOptions.find((option) => option.value === status)?.label ||
-      status
-    );
-  };
+
 
   if (loading) {
     return (
@@ -170,7 +152,7 @@ function TaskDetails() {
           </div>
 
           <span className={`task-status-badge ${task.status}`}>
-            {getStatusLabel(task.status)}
+            {task.status}
           </span>
         </div>
       </div>
@@ -204,7 +186,7 @@ function TaskDetails() {
                 <h3>Task Status</h3>
               </div>
               <span className={`task-status-badge ${task.status}`}>
-                {getStatusLabel(task.status)}
+                {task.status}
               </span>
             </div>
 
@@ -272,11 +254,9 @@ function TaskDetails() {
               <>
                 <div className="task-related-course">
                 <div className="task-course-image">
-  {course.image ? (
-    <img src={course.image} alt={course.courseTitle} />
-  ) : (
-   <i className="bi bi-book-half"></i>
-  )}
+
+            <i className="bi bi-book-half"></i>
+
 </div>
 
                   <div className="task-course-info">
@@ -321,7 +301,7 @@ function TaskDetails() {
           <section className="task-details-card task-deadline-card">
             <span className="task-section-label">DEADLINE</span>
             <div className="task-deadline-icon">◷</div>
-            <h3>{formatDate(task.deadline)}</h3>
+            <h3>{task.deadline}</h3>
             <p
               className={`task-deadline-info ${
                 deadlineInfo.includes("overdue") ||
@@ -355,7 +335,7 @@ function TaskDetails() {
               </div>
               <div>
                 <span>Status</span>
-                <strong>{getStatusLabel(task.status)}</strong>
+                <strong>{task.status}</strong>
               </div>
             </div>
           </section>

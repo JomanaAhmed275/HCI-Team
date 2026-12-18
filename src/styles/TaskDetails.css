@@ -629,3 +629,14 @@
     width: 100%;
   }
 }
+
+/* ================= Dark mode ================= */
+
+[data-theme="dark"] .task-status-badge.pending { color: #F0C77E; }
+[data-theme="dark"] .task-status-badge.completed { color: #8FD6AE; }
+[data-theme="dark"] .task-priority-badge.high { background: #4A2F36; color: #F4A3A3; }
+[data-theme="dark"] .task-priority-badge.medium { background: #51432D; color: #F0C77E; }
+[data-theme="dark"] .task-priority-badge.low { background: #29483D; color: #8FD6AE; }
+[data-theme="dark"] .task-update-message.success { color: #8FD6AE; }
+[data-theme="dark"] .task-update-message.error { color: #F4A3A3; }
+[data-theme="dark"] .task-details-card { box-shadow: 0 3px 14px rgba(0, 0, 0, .25); }

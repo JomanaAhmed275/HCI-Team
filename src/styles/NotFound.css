@@ -1,0 +1,145 @@
+.not-found-page {
+  min-height: 460px;
+  display: grid;
+  place-items: center;
+  padding: 10px 0;
+}
+
+.not-found-card {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  padding: 46px 34px 40px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 5px 24px rgba(23, 43, 69, 0.04);
+  overflow: hidden;
+}
+
+.not-found-card::before {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: var(--mint);
+  opacity: 0.75;
+}
+
+.not-found-card > * {
+  position: relative;
+}
+
+.not-found-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: var(--primary);
+  font-size: 92px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.not-found-zero {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 5px solid var(--mint);
+}
+
+.not-found-eyebrow {
+  display: block;
+  color: var(--secondary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.not-found-card h2 {
+  margin-top: 9px;
+  color: var(--text);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.not-found-card p {
+  max-width: 390px;
+  margin: 10px auto 0;
+  color: var(--secondary-text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.not-found-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.not-found-primary,
+.not-found-secondary {
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.not-found-primary {
+  background: var(--primary);
+  color: #fff;
+  border: 1px solid var(--primary);
+}
+
+.not-found-primary:hover {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  transform: translateY(-2px);
+}
+
+.not-found-secondary {
+  background: var(--light-blue);
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.not-found-secondary:hover {
+  background: var(--mint);
+}
+
+[data-theme="dark"] .not-found-primary {
+  color: #0F2A30;
+}
+
+[data-theme="dark"] .not-found-card {
+  box-shadow: 0 5px 24px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 520px) {
+  .not-found-card {
+    padding: 36px 20px 32px;
+  }
+
+  .not-found-code {
+    font-size: 68px;
+  }
+
+  .not-found-zero {
+    width: 46px;
+    height: 46px;
+    border-width: 4px;
+  }
+}
